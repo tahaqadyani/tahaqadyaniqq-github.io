@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>باشگاه استقلال - آبی‌های تهرون</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f8ff;
+            color: #0b2d4b;
+        }
+
+        header {
+            background: linear-gradient(145deg, #003b7a, #0055a4);
+            color: white;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 6px solid #f5f9ff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0 #001f3f;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        header h1 span {
+            background: white;
+            color: #003b7a;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 1.8rem;
+            box-shadow: 0 0 0 2px #a0c4ff;
+        }
+
+        nav a {
+            color: white;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: bold;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: 0.3s;
+            margin: 0 0.3rem;
+        }
+
+        nav a:hover {
+            background: white;
+            color: #003b7a;
+            border-color: white;
+            transform: scale(1.02);
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .players-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .player-card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.2rem 0.8rem;
+            text-align: center;
+            box-shadow: 0 8px 16px -6px rgba(0, 59, 122, 0.2);
+            border: 1px solid #d9ebff;
+            transition: 0.2s;
+        }
+
+        .player-card:hover {
+            transform: translateY(-5px);
+            border-color: #0077be;
+            box-shadow: 0 12px 24px -8px #0055a480;
+        }
+
+        .player-card .number {
+            background: #003b7a;
+            color: white;
+            width: 38px;
+            height: 38px;
+            line-height: 38px;
+            border-radius: 50%;
+            margin: 0 auto 0.5rem;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border: 2px solid white;
+            box-shadow: 0 0 0 2px #003b7a;
+        }
+
+        .player-card .name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #002b55;
+        }
+
+        .player-card .position {
+            font-size: 0.8rem;
+            color: #2b5f8a;
+            background: #e6f0fa;
+            display: inline-block;
+            padding: 0.1rem 1rem;
+            border-radius: 30px;
+            margin-top: 0.3rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            border-right: 8px solid #003b7a;
+            padding-right: 1rem;
+            margin: 2rem 0 1.5rem 0;
+            color: #002b55;
+            background: linear-gradient(to left, transparent, #d4e8ff);
+            padding: 0.8rem 1.5rem;
+            border-radius: 0 60px 60px 0;
+            display: inline-block;
+        }
+
+        .best-player-section {
+            background: linear-gradient(135deg, #ffffff, #e6f2ff);
+            border-radius: 48px;
+            padding: 2.5rem;
+            margin: 2rem 0;
+            box-shadow: 0 12px 30px rgba(0, 50, 100, 0.2);
+            border: 1px solid #b3d9ff;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 3rem;
+        }
+
+        .best-player-info {
+            flex: 1 1 280px;
+        }
+
+        .best-player-info h2 {
+            font-size: 2.8rem;
+            color: #002b55;
+            border-bottom: 4px solid #0077be;
+            display: inline-block;
+            padding-bottom: 0.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .best-player-info .player-name {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #003b7a;
+            background: white;
+            display: inline-block;
+            padding: 0.1rem 2rem;
+            border-radius: 60px;
+            box-shadow: 0 4px 0 #a0c4ff;
+            margin: 0.5rem 0;
+        }
+
+        .best-player-info .desc {
+            font-size: 1.2rem;
+            margin: 1rem 0;
+            color: #124072;
+        }
+
+        .best-player-image {
+            flex: 0 0 220px;
+            text-align: center;
+        }
+
+        .best-player-image img {
+            width: 100%;
+            max-width: 220px;
+            height: auto;
+            border-radius: 50%;
+            border: 8px solid white;
+            box-shadow: 0 0 0 4px #0077be, 0 16px 30px rgba(0, 0, 0, 0.2);
+            background: #d4e8ff;
+            transition: 0.3s;
+            object-fit: cover;
+            aspect-ratio: 1/1;
+        }
+
+        .best-player-image img:hover {
+            transform: scale(1.02);
+            border-color: #ffd966;
+        }
+
+        .badge-month {
+            background: #ffb82e;
+            color: #002b55;
+            font-weight: bold;
+            padding: 0.3rem 1.8rem;
+            border-radius: 60px;
+            display: inline-block;
+            font-size: 1.1rem;
+            box-shadow: 0 3px 0 #b87c1a;
+        }
+
+        footer {
+            background: #002b55;
+            color: white;
+            text-align: center;
+            padding: 1.8rem;
+            margin-top: 3rem;
+            border-top: 6px solid #5b9bd5;
+            font-size: 0.95rem;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .page-tabs {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 1.5rem 0 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .page-tabs button {
+            background: white;
+            border: 2px solid #003b7a;
+            color: #003b7a;
+            padding: 0.6rem 2.2rem;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .page-tabs button.active-tab {
+            background: #003b7a;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0, 59, 122, 0.3);
+        }
+
+        .page-tabs button:hover {
+            background: #d4e8ff;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .best-player-section {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>
+        <span>⚽</span> استقلال <span>آبی</span>
+    </h1>
+    <nav>
+        <a href="#" onclick="showPage('playersPage')">بازیکنان</a>
+        <a href="#" onclick="showPage('bestPlayerPage')">بهترین ماه</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="page-tabs">
+        <button id="tabPlayers" class="active-tab" onclick="showPage('playersPage')">🧑‍🤝‍🧑 لیست بازیکنان</button>
+        <button id="tabBest" onclick="showPage('bestPlayerPage')">⭐ بهترین بازیکن ماه</button>
+    </div>
+
+    <!-- ========== صفحه اول : لیست بازیکنان ========== -->
+    <div id="playersPage" class="page active">
+        <h2 class="section-title">👕 بازیکنان تیم استقلال</h2>
+        <div class="players-grid">
+            <div class="player-card"><div class="number">1</div><div class="name">سید حسین حسینی</div><div class="position">دروازه‌بان</div></div>
+            <div class="player-card"><div class="number">2</div><div class="name">محمدحسین مرادمند</div><div class="position">مدافع</div></div>
+            <div class="player-card"><div class="number">3</div><div class="name">علی‌اصغر قلی‌زاده</div><div class="position">مدافع</div></div>
+            <div class="player-card"><div class="number">4</div><div class="name">روزبه چشمی</div><div class="position">مدافع</div></div>
+            <div class="player-card"><div class="number">5</div><div class="name">آرمین سهرابیان</div><div class="position">مدافع</div></div>
+            <div class="player-card"><div class="number">6</div><div class="name">مهدی مهدی‌پور</div><div class="position">هافبک</div></div>
+            <div class="player-card"><div class="number">7</div><div class="name">امیرحسین صادقی</div><div class="position">هافبک</div></div>
+            <div class="player-card"><div class="number">8</div><div class="name">سعید مهری</div><div class="position">هافبک</div></div>
+            <div class="player-card"><div class="number">9</div><div class="name">مهدی قائدی</div><div class="position">مهاجم</div></div>
+            <div class="player-card"><div class="number">10</div><div class="name">وحید امیری</div><div class="position">هافبک</div></div>
+            <div class="player-card"><div class="number">11</div><div class="name">آرمان رمضانی</div><div class="position">مهاجم</div></div>
+            <div class="player-card"><div class="number">14</div><div class="name">زکریا مرادی</div><div class="position">هافبک</div></div>
+            <div class="player-card"><div class="number">17</div><div class="name">جلال الدین مقدم</div><div class="position">هافبک</div></div>
+            <div class="player-card"><div class="number">18</div><div class="name">علی‌اکبر رنجبر</div><div class="position">مدافع</div></div>
+            <div class="player-card"><div class="number">20</div><div class="name">محمد نادری</div><div class="position">مدافع</div></div>
+            <div class="player-card"><div class="number">21</div><div class="name">سید محمد کریمی</div><div class="position">هافبک</div></div>
+            <div class="player-card"><div class="number">23</div><div class="name">علیرضا کوشکی</div><div class="position">مهاجم</div></div>
+            <div class="player-card"><div class="number">28</div><div class="name">محمدحسین زواری</div><div class="position">هافبک</div></div>
+            <div class="player-card"><div class="number">30</div><div class="name">امیرحسین رزمی</div><div class="position">دروازه‌بان</div></div>
+            <div class="player-card"><div class="number">33</div><div class="name">ابوالفضل جلالی</div><div class="position">مدافع</div></div>
+            <div class="player-card"><div class="number">40</div><div class="name">علی‌رضا آزادی</div><div class="position">مهاجم</div></div>
+            <div class="player-card"><div class="number">55</div><div class="name">آرمان سهرابی</div><div class="position">هافبک</div></div>
+            <div class="player-card"><div class="number">77</div><div class="name">محمد محبی</div><div class="position">مهاجم</div></div>
+            <div class="player-card"><div class="number">88</div><div class="name">آرش رضاوند</div><div class="position">هافبک</div></div>
+            <div class="player-card"><div class="number">99</div><div class="name">احسان پورعلی</div><div class="position">مهاجم</div></div>
+            <div class="player-card"><div class="number">12</div><div class="name">محمدرضا آزادی</div><div class="position">مهاجم</div></div>
+            <div class="player-card"><div class="number">16</div><div class="name">مهدی آذربایجانی</div><div class="position">هافبک</div></div>
+            <div class="player-card"><div class="number">22</div><div class="name">سجاد آقایی</div><div class="position">دروازه‌بان</div></div>
+            <!-- اضافه کردن حسین گودرزی به لیست بازیکنان با پست دفاع چپ -->
+            <div class="player-card"><div class="number">70</div><div class="name">حسین گودرزی</div><div class="position">دفاع چپ</div></div>
+        </div>
+        <p style="margin-top: 1rem; color: #2a5f7a; font-weight: 300;">🔹 لیست کامل بازیکنان باشگاه استقلال</p>
+    </div>
+
+    <!-- ========== صفحه دوم : بهترین بازیکن ماه ========== -->
+    <div id="bestPlayerPage" class="page">
+        <h2 class="section-title">🏆 بهترین بازیکن ماه</h2>
+        <div class="best-player-section">
+            <div class="best-player-info">
+                <span class="badge-month">⭐ ماه جاری</span>
+                <h2>بهترین بازیکن</h2>
+                <div class="player-name">حسین گودرزی</div>
+                <p class="desc">
+                    <strong>دفاع چپ</strong> تیم استقلال که با نمایش های خیره‌کننده خود در این ماه،
+                    توانست نظر مربیان و هواداران را به خود جلب کند.  
+                </p>
+                <p style="background: #d4e8ff; padding: 0.5rem 1rem; border-radius: 40px; display: inline-block; margin-top: 0.5rem;">
+                    ⚽ ۲ گل و ۳ پاس گل در ۵ بازی
+                </p>
+            </div>
+            <div class="best-player-image">
+                <!-- عکس حسین گودرزی (مدافع چپ) -->
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23003b7a'/%3E%3Ccircle cx='50' cy='40' r='20' fill='%23ffd966'/%3E%3Ccircle cx='40' cy='35' r='4' fill='white'/%3E%3Ccircle cx='60' cy='35' r='4' fill='white'/%3E%3Cpath d='M35 55 Q50 65 65 55' stroke='white' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Crect x='25' y='68' width='50' height='20' rx='6' fill='%23f5f9ff'/%3E%3Ctext x='33' y='83' font-family='Arial' font-size='10' fill='%23003b7a' font-weight='bold'%3Eگودرزی %2314%3C/text%3E%3C/svg%3E"
+                     alt="حسین گودرزی - مدافع چپ استقلال" 
+                     title="حسین گودرزی - دفاع چپ">
+                <p style="margin-top: 0.8rem; background: #003b7a; color: white; padding: 0.3rem 1.2rem; border-radius: 60px; display: inline-block; font-weight: bold;">شماره ۱۴ · دفاع چپ</p>
+            </div>
+        </div>
+        <div style="background: white; border-radius: 30px; padding: 1.5rem; border: 1px solid #b3d9ff; margin-top: 1rem;">
+            <p style="font-size: 1.1rem;">🌟 <strong>حسین گودرزی</strong> با عملکرد فوق‌العاده خود در این ماه، عنوان بهترین بازیکن ماه باشگاه استقلال را به خود اختصاص داد. هواداران او را به عنوان یکی از بهترین دفاع‌های چپ لیگ می‌دانند.</p>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>💙 باشگاه فرهنگی ورزشی استقلال تهران | آبی‌های همیشه دل‌نشین 💙</p>
+    <p style="opacity: 0.8; font-size: 0.8rem; margin-top: 0.3rem;">تمامی حقوق محفوظ است · طراحی با عشق برای هواداران</p>
+</footer>
+
+<script>
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+
+        document.querySelectorAll('.page-tabs button').forEach(btn => btn.classList.remove('active-tab'));
+        if (pageId === 'playersPage') {
+            document.getElementById('tabPlayers').classList.add('active-tab');
+        } else if (pageId === 'bestPlayerPage') {
+            document.getElementById('tabBest').classList.add('active-tab');
+        }
+    }
+
+    window.showPage = showPage;
+
+    document.addEventListener('DOMContentLoaded', function() {
+        showPage('playersPage');
+    });
+</script>
+
+</body>
+</html>
